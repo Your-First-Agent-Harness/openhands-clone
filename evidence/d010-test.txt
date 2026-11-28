@@ -1,0 +1,21 @@
+# D010 pytest
+# UTC 2026-11-28T13:58:53Z
+============================= test session starts ==============================
+platform darwin -- Python 3.11.14, pytest-9.2.0, pluggy-1.7.0
+rootdir: /Users/stark/Desktop/新兴科创产业园 OPC/Agent-Harness/OpenHands-clone
+configfile: pyproject.toml
+testpaths: tests
+collected 31 items
+
+tests/test_agent.py ..                                                   [  6%]
+tests/test_editor_runtime.py ...                                         [ 16%]
+tests/test_event_model.py ....                                           [ 29%]
+tests/test_event_store.py ....                                           [ 41%]
+tests/test_event_stream.py ...                                           [ 51%]
+tests/test_event_types.py ...                                            [ 61%]
+tests/test_llm.py ..                                                     [ 67%]
+tests/test_local_runtime.py ....                                         [ 80%]
+tests/test_runtime_base.py ..                                            [ 87%]
+tests/test_smoke.py ....                                                 [100%]
+
+============================== 31 passed in 0.09s ==============================
