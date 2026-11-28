@@ -85,7 +85,9 @@ def create_app(
         await websocket.accept()
         try:
             async for offset, event in session.app.stream.subscribe(start=start):
-                await websocket.send_json({"offset": offset, **event.to_dict()})
+                await websocket.send_json(
+                    {"eventId": event.id, "offset": offset, **event.to_dict()}
+                )
         except WebSocketDisconnect:
             return
         except RuntimeError:

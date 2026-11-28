@@ -38,7 +38,10 @@ class EventStream:
             raise RuntimeError("event stream is closed")
         offset = self.store.append(event)
         for subscriber in tuple(self._subscriber_data.values()):
-            subscriber.queue.put_nowait((offset, event))
+            try:
+                subscriber.queue.put_nowait((offset, event))
+            except asyncio.QueueFull as exc:
+                raise RuntimeError("event subscriber backpressure limit reached") from exc
         return offset
 
     async def subscribe(self, *, start: int = 0) -> AsyncIterator[tuple[int, Event]]:
