@@ -5,7 +5,9 @@ description = "Clean-room event-stream agent platform (learning project, modeled
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
-dependencies = []
+dependencies = [
+    "fastapi>=0.165.0",
+]
 
 [project.optional-dependencies]
 dev = [
@@ -34,3 +36,8 @@ src = ["src", "tests"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+]
