@@ -1,16 +1,21 @@
-"""最小 CLI 入口(Day 1 骨架)。
-
-D14 起这里会接无头 agent 全链路;当前只提供 hello / config 两个子命令。
-"""
+"""Command-line entry point for the headless agent application."""
 
 from __future__ import annotations
 
+import argparse
+import asyncio
 import json
 import os
 import sys
 from dataclasses import dataclass
+from pathlib import Path
 
-BANNER = "harness-py v0.0.1 — clean-room event-stream agent (Day 1 skeleton)"
+from .agent import CodeActAgent
+from .application import HeadlessApplication
+from .llm import LLMConfig, OpenAICompatibleClient
+from .runtime import LocalRuntime
+
+BANNER = "harness-py v0.0.1 — clean-room event-stream agent"
 
 
 @dataclass(frozen=True)
@@ -21,7 +26,6 @@ class ProviderConfig:
 
 
 def load_provider_config(env: dict[str, str] | None = None) -> ProviderConfig:
-    """统一读取 HARNESS_* 环境变量;无 key 时回退本地占位,保证离线可开发。"""
     env = os.environ if env is None else env
     return ProviderConfig(
         base_url=env.get("HARNESS_BASE_URL", "http://localhost:11434/v1"),
@@ -30,29 +34,55 @@ def load_provider_config(env: dict[str, str] | None = None) -> ProviderConfig:
     )
 
 
-def main(argv: list[str] | None = None) -> int:
-    argv = sys.argv[1:] if argv is None else argv
-    command = argv[0] if argv else "hello"
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(prog="harness-py")
+    subparsers = parser.add_subparsers(dest="command", required=False)
+    subparsers.add_parser("hello")
+    subparsers.add_parser("config")
+    run = subparsers.add_parser("run")
+    run.add_argument("task")
+    run.add_argument("--cwd", default=".")
+    run.add_argument("--events", default=".harness-py/events.jsonl")
+    return parser
 
+
+def _build_agent() -> CodeActAgent:
+    config = load_provider_config()
+    model = OpenAICompatibleClient(
+        LLMConfig(config.base_url, config.api_key, config.model)
+    )
+    return CodeActAgent(model, LocalRuntime())
+
+
+async def _run(task: str, cwd: str, events: str) -> int:
+    summary = await HeadlessApplication(_build_agent(), Path(events)).run(task, cwd)
+    print(json.dumps({"status": summary.result.status, "iterations": summary.result.iterations}))
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    raw_argv = sys.argv[1:] if argv is None else argv
+    if raw_argv and raw_argv[0] not in {"hello", "config", "run"}:
+        print(f"unknown command: {raw_argv[0]}", file=sys.stderr)
+        return 1
+    args = build_parser().parse_args(raw_argv)
+    command = args.command or "hello"
     if command == "hello":
         print(f"{BANNER}\nhello from harness-py")
         return 0
-
     if command == "config":
         cfg = load_provider_config()
-        # 脱敏:只报告 key 是否存在,与 trace 脱敏规则一致
         print(
             json.dumps(
                 {
                     "baseUrl": cfg.base_url,
                     "model": cfg.model,
-                    "apiKeyConfigured": cfg.api_key != "",
+                    "apiKeyConfigured": bool(cfg.api_key),
                 },
                 indent=2,
             )
         )
         return 0
-
-    print(f"unknown command: {command}", file=sys.stderr)
-    print("available: hello | config", file=sys.stderr)
+    if command == "run":
+        return asyncio.run(_run(args.task, args.cwd, args.events))
     return 1
