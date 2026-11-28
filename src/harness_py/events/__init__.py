@@ -2,6 +2,7 @@
 
 from .model import Event, EventSource, utc_now
 from .store import EventStore, EventStoreError, JsonlEventStore
+from .stream import EventStream
 from .types import (
     Action,
     CmdOutputObservation,
@@ -21,6 +22,7 @@ __all__ = [
     "EventSource",
     "EventStore",
     "EventStoreError",
+    "EventStream",
     "FileEditAction",
     "FileEditObservation",
     "MessageAction",
