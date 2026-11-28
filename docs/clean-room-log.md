@@ -4,4 +4,5 @@
 
 | 批次 | 日期 | 阅读的上游 pin 路径 | 产出模块 | 是否复制代码 | AI 提示是否含上游源码 | 备注 |
 |---|---|---|---|---|---|---|
-| B0 | 2026-11-28 | 仅仓库树与 README(All-Hands-AI/OpenHands@0.62.0) | docs/research/00-overview.md | 否 | 否 | D0 结构核验,确认 0.62.0 为 Python 最后一版 |
+| B0 | 2026-11-28 | 仅仓库树与 README([EMAIL]) | docs/research/00-overview.md | 否 | 否 | D0 结构核验,确认 0.62.0 为 Python 最后一版 |
+| B1 | 2026-11-28 | Event envelope/source/codec 行为笔记,对应 OpenHands 0.62.0 events | src/harness_py/events/model.py、tests/test_event_model.py | 否 | 否 | Event 基类与 JSON codec 独立实现,Action/Observation 延至 D3 |

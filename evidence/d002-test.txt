@@ -1,0 +1,13 @@
+# D002 pytest
+# UTC 2026-11-28T13:16:23Z
+============================= test session starts ==============================
+platform darwin -- Python 3.11.14, pytest-9.2.0, pluggy-1.7.0
+rootdir: /Users/stark/Desktop/新兴科创产业园 OPC/Agent-Harness/OpenHands-clone
+configfile: pyproject.toml
+testpaths: tests
+collected 8 items
+
+tests/test_event_model.py ....                                           [ 50%]
+tests/test_smoke.py ....                                                 [100%]
+
+============================== 8 passed in 0.01s ===============================
