@@ -34,7 +34,10 @@ def decode_event(raw: str) -> Event:
     value = json.loads(raw)
     if not isinstance(value, dict):
         raise ValueError("event JSON must contain an object")
-    event_type = _EVENT_TYPES.get(value.get("kind"), Event)
+    kind = value.get("kind")
+    if not isinstance(kind, str):
+        raise ValueError("event kind must be a string")
+    event_type = _EVENT_TYPES.get(kind, Event)
     return event_type.from_dict(value)
 
 

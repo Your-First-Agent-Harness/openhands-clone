@@ -4,10 +4,16 @@ from __future__ import annotations
 
 import asyncio
 import json
-from collections.abc import AsyncIterator, Callable, Mapping
+from collections.abc import AsyncIterator, Callable, Iterator, Mapping
 from dataclasses import dataclass
+from typing import Protocol
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
+
+
+class ResponseLike(Protocol):
+    def __iter__(self) -> Iterator[bytes]: ...
+    def close(self) -> None: ...
 
 
 class LLMError(RuntimeError):
@@ -58,7 +64,7 @@ class OpenAICompatibleClient:
         self,
         config: LLMConfig,
         *,
-        opener: Callable[..., object] = urlopen,
+        opener: Callable[..., ResponseLike] = urlopen,
     ) -> None:
         self.config = config
         self._opener = opener

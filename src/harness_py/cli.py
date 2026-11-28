@@ -26,11 +26,11 @@ class ProviderConfig:
 
 
 def load_provider_config(env: dict[str, str] | None = None) -> ProviderConfig:
-    env = os.environ if env is None else env
+    values = os.environ if env is None else env
     return ProviderConfig(
-        base_url=env.get("HARNESS_BASE_URL", "http://localhost:11434/v1"),
-        api_key=env.get("HARNESS_API_KEY", ""),
-        model=env.get("HARNESS_MODEL", "local-model"),
+        base_url=values.get("HARNESS_BASE_URL", "http://localhost:11434/v1"),
+        api_key=values.get("HARNESS_API_KEY", ""),
+        model=values.get("HARNESS_MODEL", "local-model"),
     )
 
 
