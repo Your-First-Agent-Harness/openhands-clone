@@ -1,0 +1,3 @@
+# D026 fresh venv
+harness-py v0.0.1 — clean-room event-stream agent
+hello from harness-py
