@@ -10,14 +10,27 @@ from harness_py.events import CmdOutputObservation, CmdRunAction
 from .base import Runtime, RuntimeContext, RuntimeErrorBase
 
 
+class ConfirmationRequired(RuntimeErrorBase):
+    """Raised when a command needs explicit user approval."""
+
+
 class UnsupportedActionError(RuntimeErrorBase):
     pass
 
 
 class LocalRuntime(Runtime):
+    def __init__(self, *, confirm: callable | None = None) -> None:
+        self.confirm = confirm
+
+    def _requires_confirmation(self, command: str) -> bool:
+        dangerous = ("rm -rf", "sudo ", "shutdown", "mkfs")
+        return any(token in command.casefold() for token in dangerous)
     async def execute(self, action, context: RuntimeContext):
         if not isinstance(action, CmdRunAction):
             raise UnsupportedActionError(f"local runtime does not support {action.kind}")
+        if self._requires_confirmation(action.command):
+            if self.confirm is None or not await self.confirm(action.command):
+                raise ConfirmationRequired(f"confirmation required for: {action.command}")
         cwd = Path(action.payload.get("cwd", context.cwd))
         if not cwd.is_absolute():
             cwd = context.cwd / cwd

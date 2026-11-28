@@ -2,9 +2,10 @@
 
 from .base import Runtime, RuntimeContext, RuntimeErrorBase
 from .editor import EditorRuntime
-from .local import LocalRuntime, UnsupportedActionError
+from .local import ConfirmationRequired, LocalRuntime, UnsupportedActionError
 
 __all__ = [
+    "ConfirmationRequired",
     "EditorRuntime",
     "LocalRuntime",
     "Runtime",

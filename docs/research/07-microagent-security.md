@@ -36,7 +36,8 @@
 
 ## 6. 阅读清单
 - [x] Markdown trigger loader 与 prompt injection
-- [ ] dangerous command confirmation(D19)
+- [x] dangerous command confirmation(D19)
 
 ## 7. 开放问题
 - microagent 指令是否允许覆盖系统 prompt:D18 只追加为任务上下文,不改变系统边界。
+- dangerous command 默认策略:D19 采用无 callback 即拒绝,由上层显式批准。
