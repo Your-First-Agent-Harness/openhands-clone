@@ -20,3 +20,4 @@
 | B13 | 2026-11-28 | headless application 全链路与 JSONL replay 行为笔记 | src/harness_py/application.py、tests/test_application.py | 否 | 否 | EventStream+Controller+Agent+Runtime 装配与 replay 独立设计 |
 | B14 | 2026-11-28 | FastAPI session/run/events REST 路由行为笔记 | src/harness_py/server.py、tests/test_server.py | 否 | 否 | agent factory 注入、session lock 与 summary/replay API 独立设计 |
 | B15 | 2026-11-28 | FastAPI WebSocket offset replay/live 事件推送行为笔记 | src/harness_py/server.py、tests/test_server_ws.py | 否 | 否 | 复用 EventStream async iterator、close code 与 server→client 协议独立设计 |
+| B16 | 2026-11-28 | 静态 HTML 事件查看器与 WebSocket 浏览器接入行为笔记 | src/harness_py/frontend/index.html、tests/test_frontend.py | 否 | 否 | 无构建链 viewer、session 输入与事件追加显示独立设计 |
