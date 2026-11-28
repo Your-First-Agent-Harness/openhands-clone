@@ -27,3 +27,4 @@
 | B20 | 2026-11-28 | headless run CLI、workspace cwd 与 JSONL event log 行为笔记 | src/harness_py/cli.py、tests/test_cli_run.py | 否 | 否 | argparse 子命令、provider wiring 与 secret-safe config 独立设计 |
 | B21 | 2026-11-28 | workspace AGENTS/git/action docs system prompt 行为笔记 | src/harness_py/prompt.py、tests/test_prompt.py | 否 | 否 | 确定性 prompt、git 降级与不读取 credential 独立设计 |
 | B22 | 2026-11-28 | timeout/malformed/confirmation/network 统一错误分类行为笔记 | src/harness_py/errors.py、tests/test_errors.py | 否 | 否 | NormalizedError、retryable 与 user_action 独立设计 |
+| B23 | 2026-11-28 | configurable runtime plugin registry 行为笔记 | src/harness_py/runtime/registry.py、tests/test_registry.py | 否 | 否 | 显式 factory、名称规范化与 fail-fast duplicate 独立设计 |

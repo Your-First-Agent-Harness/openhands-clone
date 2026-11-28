@@ -3,6 +3,7 @@
 from .base import Runtime, RuntimeContext, RuntimeErrorBase
 from .editor import EditorRuntime
 from .local import ConfirmationRequired, LocalRuntime, UnsupportedActionError
+from .registry import RuntimeRegistry
 
 __all__ = [
     "ConfirmationRequired",
@@ -11,5 +12,6 @@ __all__ = [
     "Runtime",
     "RuntimeContext",
     "RuntimeErrorBase",
+    "RuntimeRegistry",
     "UnsupportedActionError",
 ]
