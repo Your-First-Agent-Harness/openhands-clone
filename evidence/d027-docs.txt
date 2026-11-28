@@ -1,0 +1,13 @@
+# D027 docs
+# UTC 2026-11-28T15:28:06Z
+OK docs/ADR.md
+OK docs/completion-checklist.md
+OK docs/retrospective.md
+OK docs/research/00-overview.md
+OK docs/research/01-event-model.md
+OK docs/research/02-eventstream-store.md
+OK docs/research/03-runtime.md
+OK docs/research/04-codeact.md
+OK docs/research/05-controller.md
+OK docs/research/06-server-ws.md
+OK docs/research/07-microagent-security.md
