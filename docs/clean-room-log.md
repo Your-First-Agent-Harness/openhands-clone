@@ -12,3 +12,4 @@
 | B5 | 2026-11-28 | Runtime ABC、Context 与 action→observation port 行为笔记 | src/harness_py/runtime/base.py、tests/test_runtime_base.py | 否 | 否 | 可替换 runtime 生命周期与最小依赖边界独立设计 |
 | B6 | 2026-11-28 | LocalRuntime shell/cwd/timeout 行为笔记 | src/harness_py/runtime/local.py、tests/test_local_runtime.py | 否 | 否 | asyncio subprocess、结构化 timeout observation 独立设计 |
 | B7 | 2026-11-28 | CodeAct action→runtime→observation step loop 行为笔记 | src/harness_py/agent.py、tests/test_agent.py | 否 | 否 | AgentModel protocol、异常观测化与迭代预算独立设计 |
+| B8 | 2026-11-28 | FileEdit editor plugin 唯一替换/失败观测行为笔记 | src/harness_py/runtime/editor.py、tests/test_editor_runtime.py | 否 | 否 | cwd 边界、unique match 与结构化失败观测独立设计 |
