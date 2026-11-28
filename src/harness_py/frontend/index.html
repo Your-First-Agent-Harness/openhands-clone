@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>harness-py events</title></head>
+<body><main><h1>harness-py event viewer</h1><label>Session <input id="session" value="session-1"></label><button id="connect">Connect</button><pre id="events"></pre></main>
+<script>
+const output = document.querySelector('#events');
+document.querySelector('#connect').onclick = () => {
+  const id = document.querySelector('#session').value;
+  const protocol = location.protocol === 'https:' ? 'wss' : 'ws';
+  const socket = new WebSocket(`${protocol}://${location.host}/sessions/${id}/events/ws`);
+  socket.onmessage = event => { output.textContent += event.data + '\n'; };
+  socket.onerror = () => { output.textContent += 'connection error\n'; };
+};
+</script></body></html>

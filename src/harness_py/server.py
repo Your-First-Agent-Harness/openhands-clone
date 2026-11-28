@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Any
 
 from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect
+from fastapi.responses import FileResponse
 from pydantic import BaseModel
 
 from .agent import CodeActAgent
@@ -35,6 +36,10 @@ def create_app(
     root = Path(state_dir) if state_dir else Path(tempfile.mkdtemp(prefix="harness-py-api-"))
     sessions: dict[str, Session] = {}
     app = FastAPI(title="harness-py")
+
+    @app.get("/", include_in_schema=False)
+    async def viewer() -> FileResponse:
+        return FileResponse(Path(__file__).parent / "frontend" / "index.html")
 
     @app.post("/sessions")
     async def create_session() -> dict[str, str]:
