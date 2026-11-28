@@ -8,3 +8,4 @@
 | B1 | 2026-11-28 | Event envelope/source/codec 行为笔记,对应 OpenHands 0.62.0 events | src/harness_py/events/model.py、tests/test_event_model.py | 否 | 否 | Event 基类与 JSON codec 独立实现,Action/Observation 延至 D3 |
 | B2 | 2026-11-28 | Action/Observation 配对与 CodeAct 裁剪类型行为笔记 | src/harness_py/events/types.py、tests/test_event_types.py | 否 | 否 | Event 子类+kind 判别、factory 与 source 语义独立设计 |
 | B3 | 2026-11-28 | EventStore append/replay/offset 与 JSONL 崩溃尾部行为笔记 | src/harness_py/events/store.py、tests/test_event_store.py | 否 | 否 | kind 注册解码、offset 错误包装与 partial recovery 独立设计 |
+| B4 | 2026-11-28 | EventStream replay/live 发布订阅与 asyncio queue 行为笔记 | src/harness_py/events/stream.py、tests/test_event_stream.py | 否 | 否 | 持久化优先、watermark 去重与 async iterator 独立设计 |
