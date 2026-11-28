@@ -32,3 +32,4 @@
 | B25 | 2026-11-28 | wheel 构建与 fresh venv 安装行为验证 | pyproject.toml、dist/harness_py-0.0.1-py3-none-any.whl | 否 | 否 | 仅验证本仓库构建产物与入口可安装运行 |
 | B26 | 2026-11-28 | ADR、completion checklist、retrospective 文档定稿行为 | docs/ADR.md、docs/completion-checklist.md、docs/retrospective.md | 否 | 否 | 汇总自有实现决策与 MVP 边界 |
 | B27 | 2026-11-28 | mypy typing hardening 与 pytest-cov coverage freeze 行为验证 | src/harness_py/events/store.py、llm.py、cli.py、runtime/local.py | 否 | 否 | protocol、环境映射与 callback 类型独立收紧 |
+| B28 | 2026-11-28 | temporary git workspace REST/WS e2e 行为验证 | tests/test_e2e_git.py、evidence/d029-test.txt | 否 | 否 | mock agent/runtime、REST persistence 与 offset replay 独立组合 |
