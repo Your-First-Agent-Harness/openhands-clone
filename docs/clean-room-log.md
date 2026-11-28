@@ -25,3 +25,4 @@
 | B18 | 2026-11-28 | LocalRuntime dangerous command confirmation 行为笔记 | src/harness_py/runtime/local.py、tests/test_confirmation.py | 否 | 否 | fail-closed callback、最小危险 token 集与异常传播独立设计 |
 | B19 | 2026-11-28 | Provider pre-stream retry 与 SSE side-effect 边界行为笔记 | src/harness_py/retry.py、tests/test_retry.py | 否 | 否 | 429/5xx/network 分类、指数退避与 started watermark 独立设计 |
 | B20 | 2026-11-28 | headless run CLI、workspace cwd 与 JSONL event log 行为笔记 | src/harness_py/cli.py、tests/test_cli_run.py | 否 | 否 | argparse 子命令、provider wiring 与 secret-safe config 独立设计 |
+| B21 | 2026-11-28 | workspace AGENTS/git/action docs system prompt 行为笔记 | src/harness_py/prompt.py、tests/test_prompt.py | 否 | 否 | 确定性 prompt、git 降级与不读取 credential 独立设计 |
