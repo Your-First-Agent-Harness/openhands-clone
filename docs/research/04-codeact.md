@@ -1,6 +1,6 @@
 # 研究笔记 04 - CodeActAgent 与 step loop
 
-> 状态:D8 已完成最小 CodeAct step loop;parser、LLM client 与 Controller 在 D10-D13 扩展。
+> 状态:D8-D10 已完成最小 CodeAct loop 与 OpenAI-compatible SSE LLM client;parser 与 Controller 在 D11-D13 扩展。
 > 填写规则见 shared/templates/research-note-template.md 与 shared/conventions.md(净室规则)。
 
 ## 元信息
@@ -13,6 +13,7 @@
 |---|---|---|
 | `agent.py` | AgentModel protocol、CodeActAgent step loop | Runtime/EventStream |
 | `runtime/base.py` | action execution port | LocalRuntime |
+| `llm.py` | chat completions SSE delta client | parser/agent |
 | `events/types.py` | typed action/observation history | Agent context |
 
 ## 2. 关键抽象
@@ -37,7 +38,8 @@
 
 ## 6. 阅读清单
 - [x] 最小 step loop 与 action/observation 回灌
-- [ ] LLM response parser(D10-D11)
+- [ ] LLM response parser(D11)
+- [x] OpenAI-compatible SSE client(D10)
 - [ ] Controller 状态机(D13)
 
 ## 7. 开放问题
