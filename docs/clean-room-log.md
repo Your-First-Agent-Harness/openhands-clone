@@ -33,3 +33,4 @@
 | B26 | 2026-11-28 | ADR、completion checklist、retrospective 文档定稿行为 | docs/ADR.md、docs/completion-checklist.md、docs/retrospective.md | 否 | 否 | 汇总自有实现决策与 MVP 边界 |
 | B27 | 2026-11-28 | mypy typing hardening 与 pytest-cov coverage freeze 行为验证 | src/harness_py/events/store.py、llm.py、cli.py、runtime/local.py | 否 | 否 | protocol、环境映射与 callback 类型独立收紧 |
 | B28 | 2026-11-28 | temporary git workspace REST/WS e2e 行为验证 | tests/test_e2e_git.py、evidence/d029-test.txt | 否 | 否 | mock agent/runtime、REST persistence 与 offset replay 独立组合 |
+| B29 | 2026-11-28 | MVP release checklist 与最终构建/测试验收行为 | docs/release-checklist.md、evidence/d030-* | 否 | 否 | 汇总本仓库独立实现的 release evidence |
