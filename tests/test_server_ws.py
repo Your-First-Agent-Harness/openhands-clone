@@ -24,6 +24,7 @@ def test_websocket_replays_existing_events(tmp_path):
         first = ws.receive_json()
         assert first["offset"] == 0
         assert first["kind"] == "message"
+        assert first["eventId"] == first["id"]
 
 
 def test_websocket_unknown_session_closes_with_404(tmp_path):
