@@ -16,3 +16,4 @@
 | B9 | 2026-11-28 | OpenAI-compatible chat completions SSE 与错误边界行为笔记 | src/harness_py/llm.py、tests/test_llm.py | 否 | 否 | urllib+asyncio.to_thread、SSE delta 与 opener 注入独立设计 |
 | B10 | 2026-11-28 | CodeAct fenced shell/tool response parser 行为笔记 | src/harness_py/parser.py、tests/test_parser.py | 否 | 否 | ParsedAction、shell fence 与 JSON tool 标签独立设计 |
 | B11 | 2026-11-28 | 文本模型+parser+runtime 多步 CodeAct loop 行为笔记 | src/harness_py/agent.py、tests/test_agent_parser_integration.py | 否 | 否 | capability check、首动作消费与迭代预算独立设计 |
+| B12 | 2026-11-28 | AgentController INIT/RUNNING/AWAITING/FINISHED/ERROR 状态行为笔记 | src/harness_py/controller.py、tests/test_controller.py | 否 | 否 | snapshot、合法转移表与终态保护独立设计 |
