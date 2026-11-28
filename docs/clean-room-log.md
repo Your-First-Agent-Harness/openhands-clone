@@ -18,3 +18,4 @@
 | B11 | 2026-11-28 | 文本模型+parser+runtime 多步 CodeAct loop 行为笔记 | src/harness_py/agent.py、tests/test_agent_parser_integration.py | 否 | 否 | capability check、首动作消费与迭代预算独立设计 |
 | B12 | 2026-11-28 | AgentController INIT/RUNNING/AWAITING/FINISHED/ERROR 状态行为笔记 | src/harness_py/controller.py、tests/test_controller.py | 否 | 否 | snapshot、合法转移表与终态保护独立设计 |
 | B13 | 2026-11-28 | headless application 全链路与 JSONL replay 行为笔记 | src/harness_py/application.py、tests/test_application.py | 否 | 否 | EventStream+Controller+Agent+Runtime 装配与 replay 独立设计 |
+| B14 | 2026-11-28 | FastAPI session/run/events REST 路由行为笔记 | src/harness_py/server.py、tests/test_server.py | 否 | 否 | agent factory 注入、session lock 与 summary/replay API 独立设计 |
