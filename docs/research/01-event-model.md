@@ -1,6 +1,6 @@
 # 研究笔记 01 - Event/Action/Observation 事件模型
 
-> 状态:D2 已完成 Event 基类与 JSON codec;Action/Observation 在 D3 扩展。
+> 状态:D2-D3 已完成 Event 基类、JSON codec 与裁剪 Action/Observation 类型。
 > 填写规则见 shared/templates/research-note-template.md 与 shared/conventions.md(净室规则)。
 
 ## 元信息
@@ -44,7 +44,7 @@
 
 ## 6. 阅读清单
 - [x] 事件 envelope、source、序列化边界
-- [ ] Action/Observation 具体类型(D3)
+- [x] Action/Observation 具体类型(D3)
 
 ## 7. 开放问题
-- D3 是否以继承 Event 还是显式 union 承载动作/观测:下一日根据测试契约决定。
+- D3 决策:以 Event 子类表达 typed action/observation,通过 `kind` 保持 JSONL 可判别;后续 EventStore 可按 kind 注册解码器。

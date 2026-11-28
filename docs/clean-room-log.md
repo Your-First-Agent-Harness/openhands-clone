@@ -6,3 +6,4 @@
 |---|---|---|---|---|---|---|
 | B0 | 2026-11-28 | 仅仓库树与 README([EMAIL]) | docs/research/00-overview.md | 否 | 否 | D0 结构核验,确认 0.62.0 为 Python 最后一版 |
 | B1 | 2026-11-28 | Event envelope/source/codec 行为笔记,对应 OpenHands 0.62.0 events | src/harness_py/events/model.py、tests/test_event_model.py | 否 | 否 | Event 基类与 JSON codec 独立实现,Action/Observation 延至 D3 |
+| B2 | 2026-11-28 | Action/Observation 配对与 CodeAct 裁剪类型行为笔记 | src/harness_py/events/types.py、tests/test_event_types.py | 否 | 否 | Event 子类+kind 判别、factory 与 source 语义独立设计 |
