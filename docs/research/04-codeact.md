@@ -1,6 +1,6 @@
 # 研究笔记 04 - CodeActAgent 与 step loop
 
-> 状态:D8-D10 已完成最小 CodeAct loop 与 OpenAI-compatible SSE LLM client;parser 与 Controller 在 D11-D13 扩展。
+> 状态:D8-D11 已完成 CodeAct loop、SSE client 与 fenced/tool response parser;多步接入与 Controller 在 D12-D13 扩展。
 > 填写规则见 shared/templates/research-note-template.md 与 shared/conventions.md(净室规则)。
 
 ## 元信息
@@ -38,9 +38,9 @@
 
 ## 6. 阅读清单
 - [x] 最小 step loop 与 action/observation 回灌
-- [ ] LLM response parser(D11)
+- [x] LLM response parser(D11)
 - [x] OpenAI-compatible SSE client(D10)
 - [ ] Controller 状态机(D13)
 
 ## 7. 开放问题
-- parser 是否返回单 Action 还是批量 Action:当前 loop 每轮单动作,后续根据 CodeAct block 解析扩展。
+- parser 返回有序 ParsedAction 列表;D12 将把列表接入 runtime,并在 agent 每轮限制动作数量。

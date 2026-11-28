@@ -14,3 +14,4 @@
 | B7 | 2026-11-28 | CodeAct action→runtime→observation step loop 行为笔记 | src/harness_py/agent.py、tests/test_agent.py | 否 | 否 | AgentModel protocol、异常观测化与迭代预算独立设计 |
 | B8 | 2026-11-28 | FileEdit editor plugin 唯一替换/失败观测行为笔记 | src/harness_py/runtime/editor.py、tests/test_editor_runtime.py | 否 | 否 | cwd 边界、unique match 与结构化失败观测独立设计 |
 | B9 | 2026-11-28 | OpenAI-compatible chat completions SSE 与错误边界行为笔记 | src/harness_py/llm.py、tests/test_llm.py | 否 | 否 | urllib+asyncio.to_thread、SSE delta 与 opener 注入独立设计 |
+| B10 | 2026-11-28 | CodeAct fenced shell/tool response parser 行为笔记 | src/harness_py/parser.py、tests/test_parser.py | 否 | 否 | ParsedAction、shell fence 与 JSON tool 标签独立设计 |
