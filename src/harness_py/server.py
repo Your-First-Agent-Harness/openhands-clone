@@ -9,7 +9,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect
 from pydantic import BaseModel
 
 from .agent import CodeActAgent
@@ -67,5 +67,23 @@ def create_app(
         if session is None:
             raise HTTPException(404, "session not found")
         return [{"offset": offset, **event.to_dict()} for offset, event in session.app.replay()]
+
+    @app.websocket("/sessions/{session_id}/events/ws")
+    async def event_socket(websocket: WebSocket, session_id: str, start: int = 0) -> None:
+        session = sessions.get(session_id)
+        if session is None:
+            await websocket.close(code=4404, reason="session not found")
+            return
+        if start < 0:
+            await websocket.close(code=4400, reason="start must be non-negative")
+            return
+        await websocket.accept()
+        try:
+            async for offset, event in session.app.stream.subscribe(start=start):
+                await websocket.send_json({"offset": offset, **event.to_dict()})
+        except WebSocketDisconnect:
+            return
+        except RuntimeError:
+            await websocket.close(code=1011, reason="event stream closed")
 
     return app
