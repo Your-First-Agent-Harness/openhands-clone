@@ -1,6 +1,7 @@
 """事件模型包(D2):Event 基类、来源枚举与 JSON codec。"""
 
 from .model import Event, EventSource, utc_now
+from .store import EventStore, EventStoreError, JsonlEventStore
 from .types import (
     Action,
     CmdOutputObservation,
@@ -18,9 +19,12 @@ __all__ = [
     "CmdRunAction",
     "Event",
     "EventSource",
+    "EventStore",
+    "EventStoreError",
     "FileEditAction",
     "FileEditObservation",
     "MessageAction",
+    "JsonlEventStore",
     "Observation",
     "ThinkObservation",
     "utc_now",
