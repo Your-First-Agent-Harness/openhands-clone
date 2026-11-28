@@ -1,0 +1,38 @@
+# D020 pytest
+# UTC 2026-11-28T14:54:27Z
+============================= test session starts ==============================
+platform darwin -- Python 3.11.14, pytest-9.2.0, pluggy-1.7.0
+rootdir: /Users/stark/Desktop/新兴科创产业园 OPC/Agent-Harness/OpenHands-clone
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0
+collected 50 items
+
+tests/test_agent.py ..                                                   [  4%]
+tests/test_agent_parser_integration.py .                                 [  6%]
+tests/test_application.py .                                              [  8%]
+tests/test_confirmation.py ..                                            [ 12%]
+tests/test_controller.py ..                                              [ 16%]
+tests/test_editor_runtime.py ...                                         [ 22%]
+tests/test_event_model.py ....                                           [ 30%]
+tests/test_event_store.py ....                                           [ 38%]
+tests/test_event_stream.py ...                                           [ 44%]
+tests/test_event_types.py ...                                            [ 50%]
+tests/test_frontend.py .                                                 [ 52%]
+tests/test_llm.py ..                                                     [ 56%]
+tests/test_local_runtime.py ....                                         [ 64%]
+tests/test_microagent.py ..                                              [ 68%]
+tests/test_parser.py ....                                                [ 76%]
+tests/test_retry.py ..                                                   [ 80%]
+tests/test_runtime_base.py ..                                            [ 84%]
+tests/test_server.py ..                                                  [ 88%]
+tests/test_server_ws.py ..                                               [ 92%]
+tests/test_smoke.py ....                                                 [100%]
+
+=============================== warnings summary ===============================
+.venv/lib/python3.11/site-packages/fastapi/testclient.py:1
+  /Users/stark/Desktop/新兴科创产业园 OPC/Agent-Harness/OpenHands-clone/.venv/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 50 passed, 1 warning in 0.30s =========================
