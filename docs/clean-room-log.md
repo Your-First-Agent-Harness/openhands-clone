@@ -11,3 +11,4 @@
 | B4 | 2026-11-28 | EventStream replay/live 发布订阅与 asyncio queue 行为笔记 | src/harness_py/events/stream.py、tests/test_event_stream.py | 否 | 否 | 持久化优先、watermark 去重与 async iterator 独立设计 |
 | B5 | 2026-11-28 | Runtime ABC、Context 与 action→observation port 行为笔记 | src/harness_py/runtime/base.py、tests/test_runtime_base.py | 否 | 否 | 可替换 runtime 生命周期与最小依赖边界独立设计 |
 | B6 | 2026-11-28 | LocalRuntime shell/cwd/timeout 行为笔记 | src/harness_py/runtime/local.py、tests/test_local_runtime.py | 否 | 否 | asyncio subprocess、结构化 timeout observation 独立设计 |
+| B7 | 2026-11-28 | CodeAct action→runtime→observation step loop 行为笔记 | src/harness_py/agent.py、tests/test_agent.py | 否 | 否 | AgentModel protocol、异常观测化与迭代预算独立设计 |

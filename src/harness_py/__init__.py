@@ -5,3 +5,7 @@ independently implemented under the clean-room rules in shared/conventions.md.
 """
 
 __version__ = "0.0.1"
+
+from .agent import AgentResult, CodeActAgent
+
+__all__ = ["AgentResult", "CodeActAgent", "__version__"]

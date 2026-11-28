@@ -1,29 +1,44 @@
 # 研究笔记 04 - CodeActAgent 与 step loop
 
-> 状态:占位骨架(D0 建立),内容在路线图对应工作日填写。
+> 状态:D8 已完成最小 CodeAct step loop;parser、LLM client 与 Controller 在 D10-D13 扩展。
 > 填写规则见 shared/templates/research-note-template.md 与 shared/conventions.md(净室规则)。
 
 ## 元信息
-- 上游仓库 / 许可 / pin:见本项目 THIRD_PARTY_NOTICES.md
-- 对应上游路径(待逐条核验):
-
-- 阅读人 / 日期 / 净室批次号:
+- 上游仓库 / 许可 / pin: All-Hands-AI/OpenHands / MIT / 0.62.0
+- 对应上游路径: `openhands/agenthub/codeact_agent/`, `agent_controller.py`
+- 阅读人 / 日期 / 净室批次号: AI-assisted / 2026-11-28 / B7
 
 ## 1. 模块地图
 | 文件/目录 | 一句话职责 | 邻居模块 |
 |---|---|---|
+| `agent.py` | AgentModel protocol、CodeActAgent step loop | Runtime/EventStream |
+| `runtime/base.py` | action execution port | LocalRuntime |
+| `events/types.py` | typed action/observation history | Agent context |
 
 ## 2. 关键抽象
+- `AgentModel.next_action(task, history)` 是可注入模型边界,测试不依赖网络。
+- CodeActAgent 每轮追加 action 与 observation,保持完整可重放历史。
+- None action 表示 finished,max_iterations 防止模型失控。
 
 ## 3. 数据流
+1. 初始 MessageAction 保存任务。
+2. model 根据历史产生 Action。
+3. Runtime 执行动作,返回 Observation。
+4. 下一轮 model 读取 action/observation,直到 None 或预算耗尽。
 
 ## 4. 错误与边界
+- runtime 异常转换为 agent-visible Observation.error。
+- max_iterations 必须为正整数。
+- D8 不解析 fenced code 或 tool JSON,由 D10-D11 parser 层负责。
 
 ## 5. 裁剪决策(对接本项目 MVP)
 | 上游能力 | 保留/砍/替代 | 理由 | 替代设计 |
 |---|---|---|---|
 
 ## 6. 阅读清单
-- [ ] (待填,带预估时长)
+- [x] 最小 step loop 与 action/observation 回灌
+- [ ] LLM response parser(D10-D11)
+- [ ] Controller 状态机(D13)
 
 ## 7. 开放问题
+- parser 是否返回单 Action 还是批量 Action:当前 loop 每轮单动作,后续根据 CodeAct block 解析扩展。
