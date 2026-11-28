@@ -23,3 +23,4 @@
 | B16 | 2026-11-28 | 静态 HTML 事件查看器与 WebSocket 浏览器接入行为笔记 | src/harness_py/frontend/index.html、tests/test_frontend.py | 否 | 否 | 无构建链 viewer、session 输入与事件追加显示独立设计 |
 | B17 | 2026-11-28 | Markdown microagent trigger/prompt injection 行为笔记 | src/harness_py/microagent.py、tests/test_microagent.py | 否 | 否 | 文件名排序、大小写不敏感匹配与标签化注入独立设计 |
 | B18 | 2026-11-28 | LocalRuntime dangerous command confirmation 行为笔记 | src/harness_py/runtime/local.py、tests/test_confirmation.py | 否 | 否 | fail-closed callback、最小危险 token 集与异常传播独立设计 |
+| B19 | 2026-11-28 | Provider pre-stream retry 与 SSE side-effect 边界行为笔记 | src/harness_py/retry.py、tests/test_retry.py | 否 | 否 | 429/5xx/network 分类、指数退避与 started watermark 独立设计 |
