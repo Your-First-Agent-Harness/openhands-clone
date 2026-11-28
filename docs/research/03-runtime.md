@@ -1,6 +1,6 @@
 # 研究笔记 03 - Runtime 抽象与沙箱后端
 
-> 状态:D6 已完成 Runtime ABC 与可替换执行上下文;LocalRuntime 在 D7-D8 实现。
+> 状态:D6-D7 已完成 Runtime ABC、LocalRuntime asyncio shell 执行与 timeout observation;editor/plugin 在 D8-D9 实现。
 > 填写规则见 shared/templates/research-note-template.md 与 shared/conventions.md(净室规则)。
 
 ## 元信息
@@ -11,7 +11,8 @@
 ## 1. 模块地图
 | 文件/目录 | 一句话职责 | 邻居模块 |
 |---|---|---|
-| `runtime/base.py` | Runtime ABC、Context、生命周期 | LocalRuntime(D7) |
+| `runtime/base.py` | Runtime ABC、Context、生命周期 | LocalRuntime |
+| `runtime/local.py` | CmdRunAction 本地 shell 执行 | editor/plugin |
 | `events/types.py` | Action/Observation 类型 | Runtime execute 端口 |
 
 ## 2. 关键抽象
@@ -36,8 +37,8 @@
 
 ## 6. 阅读清单
 - [x] Runtime ABC 与 Context
-- [ ] LocalRuntime 子进程生命周期(D7-D8)
+- [x] LocalRuntime 子进程生命周期(D7-D8)
 - [ ] plugin registry(D9)
 
 ## 7. 开放问题
-- LocalRuntime 是否直接返回 CmdOutputObservation,还是由 plugin 适配:当前采用后者,便于 editor plugin 复用。
+- LocalRuntime 直接返回 CmdOutputObservation;FileEdit 独立 plugin/runtime 分派,避免 shell runtime 承担文件语义。
