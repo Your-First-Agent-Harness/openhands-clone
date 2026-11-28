@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+from collections.abc import Awaitable, Callable
 from pathlib import Path
 
 from harness_py.events import CmdOutputObservation, CmdRunAction
@@ -19,12 +20,15 @@ class UnsupportedActionError(RuntimeErrorBase):
 
 
 class LocalRuntime(Runtime):
-    def __init__(self, *, confirm: callable | None = None) -> None:
+    def __init__(
+        self, *, confirm: Callable[[str], Awaitable[bool]] | None = None
+    ) -> None:
         self.confirm = confirm
 
     def _requires_confirmation(self, command: str) -> bool:
         dangerous = ("rm -rf", "sudo ", "shutdown", "mkfs")
         return any(token in command.casefold() for token in dangerous)
+
     async def execute(self, action, context: RuntimeContext):
         if not isinstance(action, CmdRunAction):
             raise UnsupportedActionError(f"local runtime does not support {action.kind}")

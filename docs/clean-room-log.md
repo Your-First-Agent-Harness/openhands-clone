@@ -31,3 +31,4 @@
 | B24 | 2026-11-28 | WebSocket event ID、offset reconnect 与 bounded backpressure 行为笔记 | src/harness_py/events/stream.py、src/harness_py/server.py、tests/test_ws_hardening.py | 否 | 否 | Event.id envelope、offset replay 与 queue full fail-closed 独立设计 |
 | B25 | 2026-11-28 | wheel 构建与 fresh venv 安装行为验证 | pyproject.toml、dist/harness_py-0.0.1-py3-none-any.whl | 否 | 否 | 仅验证本仓库构建产物与入口可安装运行 |
 | B26 | 2026-11-28 | ADR、completion checklist、retrospective 文档定稿行为 | docs/ADR.md、docs/completion-checklist.md、docs/retrospective.md | 否 | 否 | 汇总自有实现决策与 MVP 边界 |
+| B27 | 2026-11-28 | mypy typing hardening 与 pytest-cov coverage freeze 行为验证 | src/harness_py/events/store.py、llm.py、cli.py、runtime/local.py | 否 | 否 | protocol、环境映射与 callback 类型独立收紧 |

@@ -40,4 +40,6 @@ select = ["E", "F", "I", "UP", "B"]
 [dependency-groups]
 dev = [
     "httpx>=0.29.0",
+    "mypy>=2.4.1",
+    "pytest-cov>=7.1.0",
 ]
